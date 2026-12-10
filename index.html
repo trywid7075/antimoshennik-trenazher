@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Антимошенник — интерактивный тренажёр защиты от телефонных мошенников, поддельных сообщений и уведомлений. Случайные вызовы, свободный ответ, разбор приёмов.">
+<title>Антимошенник — тренажёр защиты от мошенников</title>
+<style>
+  :root{
+    --ink:#080D1A; --ink2:#0E1730; --card:#121D3A; --card2:#16223F;
+    --line:#26355A; --paper:#F1ECE1; --muted:#95A4C0;
+    --amber:#FFB020; --amber2:#FFCF6B; --coral:#FF5A4E; --teal:#37D6C4;
+    --ok:#43C77D; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--paper);
+    background:
+      radial-gradient(1000px 600px at 80% -10%, rgba(255,176,32,.12), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(55,214,196,.10), transparent 60%),
+      linear-gradient(180deg,#070B16 0%, #0A1122 40%, #080D1A 100%);
+    min-height:100vh; line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--amber2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(12px);background:rgba(8,13,26,.72);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:20px;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px}
+  .logo .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--amber),#ff7a3c);display:grid;place-items:center;color:#1a1200;box-shadow:0 6px 18px rgba(255,176,32,.35)}
+  .logo .mark svg{width:17px;height:17px}
+  .nav-links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+  .nav-links a{color:var(--muted);font-size:14px;font-weight:600}
+  .nav-links a:hover{color:var(--paper);text-decoration:none}
+
+  .hero{padding:64px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber2);margin-bottom:18px}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,90,78,.18);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(255,90,78,.18)}50%{box-shadow:0 0 0 9px rgba(255,90,78,.05)}}
+  h1{font-size:clamp(34px,5vw,58px);line-height:1.05;margin:0 0 18px;letter-spacing:-.02em;font-weight:800}
+  h1 .accent{color:var(--amber)}
+  .lead{font-size:clamp(16px,1.6vw,19px);color:#C9D3E6;max-width:34em;margin:0 0 28px}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:700;cursor:pointer;transition:transform .12s ease, box-shadow .12s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .btn-amber{background:linear-gradient(135deg,var(--amber),#ff8a3d);color:#191000;box-shadow:0 10px 26px rgba(255,138,61,.28)}
+  .btn-amber:hover{box-shadow:0 12px 30px rgba(255,138,61,.4)}
+  .btn-ghost{background:transparent;color:var(--paper);border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--amber);color:var(--amber2)}
+  .btn-teal{background:linear-gradient(135deg,var(--teal),#2bb3a6);color:#04231f;box-shadow:0 10px 26px rgba(55,214,196,.22)}
+
+  .phone-hero{display:grid;place-items:center;position:relative}
+  .rings{position:absolute;width:300px;height:300px;border-radius:50%;border:1px solid rgba(255,176,32,.14);animation:ring 3s infinite}
+  .rings.d2{width:220px;height:220px;animation-delay:.6s}
+  @keyframes ring{0%{transform:scale(.9);opacity:.7}100%{transform:scale(1.25);opacity:0}}
+  .phone{position:relative;width:270px;background:linear-gradient(180deg,#101A32,#0B1326);border:1px solid var(--line);border-radius:34px;padding:18px 16px 22px;box-shadow:0 30px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.05)}
+  .notch{width:92px;height:22px;background:#05080f;border-radius:0 0 14px 14px;margin:-18px auto 14px}
+  .call-top{text-align:center;padding:6px 0 16px}
+  .call-top .who{font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+  .call-top .num{font-family:ui-monospace,Consolas,monospace;font-size:19px;font-weight:700;letter-spacing:.04em}
+  .call-top .status{font-size:13px;color:var(--amber2);margin-top:6px}
+  .call-actions{display:flex;justify-content:center;gap:26px;margin-top:22px}
+  .call-btn{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff}
+  .call-btn svg{width:24px;height:24px}
+  .decline{background:var(--coral);box-shadow:0 8px 22px rgba(255,90,78,.3)}
+  .accept{background:var(--ok);box-shadow:0 8px 22px rgba(67,199,125,.3);animation:bob 1.6s infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+  section{padding:54px 0}
+  .sec-head{max-width:46em;margin-bottom:30px}
+  .sec-kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+  h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px;letter-spacing:-.015em}
+  .sec-head p{color:var(--muted);margin:0;font-size:16px}
+
+  .mode-banner{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    background:linear-gradient(135deg,rgba(255,176,32,.12),rgba(55,214,196,.08));
+    border:1px solid rgba(255,176,32,.35);border-radius:16px;padding:18px 20px;margin-bottom:26px;
+  }
+  .mode-banner .mb-txt{flex:1;min-width:220px}
+  .mode-banner b{display:block;font-size:17px;margin-bottom:3px}
+  .mode-banner span{color:var(--muted);font-size:14px}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:border-color .15s ease, transform .15s ease}
+  .card:hover{border-color:#3a4d7a;transform:translateY(-2px)}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;letter-spacing:.03em;margin-bottom:12px}
+  .badge .b-dot{width:7px;height:7px;border-radius:50%}
+  .b-call{background:rgba(255,90,78,.14);color:#ff8f86}.b-call .b-dot{background:var(--coral)}
+  .b-chat{background:rgba(55,214,196,.14);color:#7fe6da}.b-chat .b-dot{background:var(--teal)}
+  .b-notif{background:rgba(255,176,32,.14);color:var(--amber2)}.b-notif .b-dot{background:var(--amber)}
+  .card h3{margin:0 0 8px;font-size:18px}
+  .card p{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .card .start{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--amber2);background:none;border:0;cursor:pointer;padding:0;font-family:inherit}
+  .card .start:hover{gap:12px}
+  .card.done{border-color:rgba(67,199,125,.45)}
+  .done-tag{float:right;font-size:12px;color:var(--ok);font-weight:700}
+
+  .rules{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .rule{display:flex;gap:14px;background:rgba(18,29,58,.6);border:1px solid var(--line);border-radius:14px;padding:16px 18px;align-items:flex-start}
+  .rule .n{flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:rgba(255,176,32,.14);color:var(--amber2);display:grid;place-items:center;font-weight:800;font-size:14px}
+  .rule b{display:block;margin-bottom:3px}
+  .rule span{color:var(--muted);font-size:14px}
+
+  .memos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .memo{background:var(--paper);color:#14181f;border-radius:14px;padding:22px 20px;box-shadow:0 14px 30px rgba(0,0,0,.3);position:relative;overflow:hidden}
+  .memo::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--amber)}
+  .memo .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7a6a4a;font-weight:800}
+  .memo p{font-size:20px;line-height:1.3;font-weight:800;margin:8px 0 4px;letter-spacing:-.01em}
+  .memo small{color:#5c5d63;font-size:12.5px}
+
+  .adv{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .adv-item{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .adv-item h3{margin:0 0 6px;font-size:17px;color:var(--amber2)}
+  .adv-item p{margin:0;color:var(--muted);font-size:14px}
+  .adv-item .why{display:block;margin-top:8px;font-size:13px;color:#9fd9d2}
+
+  .disclaimer{margin-top:26px;padding:14px 18px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:13px;background:rgba(18,29,58,.4)}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13px}
+  footer .row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+
+  /* TRAINER */
+  .overlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(4,7,14,.82);backdrop-filter:blur(6px);padding:18px}
+  .overlay.open{display:flex}
+  .stage{width:100%;max-width:460px;max-height:92vh;overflow:auto;background:linear-gradient(180deg,#0F1A33,#0A1224);border:1px solid var(--line);border-radius:26px;padding:18px 18px 22px;box-shadow:0 40px 90px rgba(0,0,0,.6)}
+  .stage::-webkit-scrollbar{width:8px}
+  .stage::-webkit-scrollbar-thumb{background:#2a3a60;border-radius:8px}
+  .p-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .p-kind{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .p-close{background:none;border:1px solid var(--line);color:var(--paper);width:34px;height:34px;border-radius:10px;font-size:20px;line-height:1;cursor:pointer}
+  .p-close:hover{border-color:var(--coral);color:var(--coral)}
+  .p-caller{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+  .p-avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#24365f,#18243f);display:grid;place-items:center;font-weight:800;color:var(--amber2);border:1px solid var(--line)}
+  .p-name{font-weight:800;font-size:16px}
+  .p-sub{font-size:12.5px;color:var(--muted);font-family:ui-monospace,Consolas,monospace}
+  .p-progress{display:flex;gap:6px;margin-bottom:16px}
+  .dot{height:4px;flex:1;background:#243355;border-radius:3px}
+  .dot.done{background:var(--teal)}
+  .dot.cur{background:var(--amber)}
+  .p-body{margin-bottom:16px}
+  .bubble{background:#17233f;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px}
+  .bubble.chat{border-top-left-radius:4px}
+  .bubble.notif{background:rgba(255,176,32,.08);border-color:rgba(255,176,32,.3)}
+  .bubble p{margin:0}
+  .p-choices{display:flex;flex-direction:column;gap:10px}
+  .choice{text-align:left;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--paper);border-radius:12px;padding:13px 15px;font:inherit;font-size:14.5px;cursor:pointer;transition:border-color .12s ease,background .12s ease}
+  .choice:hover:not(:disabled){border-color:var(--amber);background:rgba(255,176,32,.06)}
+  .choice:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .choice:disabled{cursor:default;opacity:.85}
+  .choice.good{border-color:var(--ok);background:rgba(67,199,125,.12)}
+  .choice.bad{border-color:var(--coral);background:rgba(255,90,78,.12)}
+  .choice.reveal-good{border-color:rgba(67,199,125,.5);border-style:dashed}
+
+  .free{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+  .free-toggle{background:none;border:1px dashed var(--line);color:var(--muted);border-radius:10px;padding:9px 14px;font:inherit;font-size:13.5px;cursor:pointer;width:100%}
+  .free-toggle:hover{color:var(--amber2);border-color:var(--amber)}
+  .free-box{margin-top:10px}
+  .free-box textarea{width:100%;min-height:92px;resize:vertical;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;color:var(--paper);padding:12px;font:inherit;font-size:14.5px}
+  .free-box textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .free-actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .mini-btn{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+  .mini-amber{background:var(--amber);color:#191000}
+  .mini-ghost{background:transparent;border:1px solid var(--line);color:var(--paper)}
+
+  .feedback{margin-top:16px;border-radius:14px;padding:16px;border:1px solid var(--line)}
+  .feedback.good{background:rgba(67,199,125,.08);border-color:rgba(67,199,125,.4)}
+  .feedback.bad{background:rgba(255,90,78,.08);border-color:rgba(255,90,78,.4)}
+  .feedback.unclear{background:rgba(255,176,32,.08);border-color:rgba(255,176,32,.4)}
+  .fb-head{font-weight:800;margin-bottom:6px;font-size:15px}
+  .feedback.good .fb-head{color:var(--ok)}
+  .feedback.bad .fb-head{color:var(--coral)}
+  .feedback.unclear .fb-head{color:var(--amber2)}
+  .feedback p{margin:0 0 10px;font-size:14px;color:#cdd6e6}
+  .fb-tech{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+  .fb-expect{font-size:13px;color:#9fd9d2;background:rgba(55,214,196,.07);border:1px solid rgba(55,214,196,.2);border-radius:10px;padding:9px 12px;margin-bottom:12px}
+
+  .end{text-align:center;padding:6px 0}
+  .end-score{font-size:54px;font-weight:800;letter-spacing:-.03em;color:var(--amber)}
+  .end-line{color:#cdd6e6;margin:2px 0 20px}
+  .end h3{text-align:left;font-size:16px;margin:18px 0 8px}
+  .tech-list{text-align:left;margin:0 0 16px;padding-left:20px;color:var(--muted);font-size:14px}
+  .tech-list li{margin-bottom:6px}
+  .end-rule{text-align:left;background:rgba(255,176,32,.08);border:1px solid rgba(255,176,32,.3);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:18px}
+  .end-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .run-stats{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+
+  .gate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(600px 400px at 50% 0%, rgba(255,176,32,.12), transparent 60%), #070B16}
+  .gate.hide{display:none}
+  .gate-card{width:100%;max-width:360px;background:linear-gradient(180deg,#121D3A,#0C1428);border:1px solid var(--line);border-radius:20px;padding:28px 24px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+  .gate-lock{width:56px;height:56px;border-radius:16px;margin:0 auto 16px;display:grid;place-items:center;background:rgba(255,176,32,.14);color:var(--amber2)}
+  .gate-lock svg{width:26px;height:26px}
+  .gate-card h2{margin:0 0 6px;font-size:22px}
+  .gate-card p{margin:0 0 18px;color:var(--muted);font-size:14px}
+  .gate-card input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--paper);font:inherit;font-size:15px;margin-bottom:10px}
+  .gate-card input:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .gate-card button{width:100%;border:0;border-radius:10px;padding:12px;font:inherit;font-weight:700;background:linear-gradient(135deg,var(--amber),#ff8a3d);color:#191000;cursor:pointer}
+  .gate-err{color:var(--coral);font-size:13px;margin-top:10px;min-height:18px}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .phone-hero{order:-1}
+    .cards{grid-template-columns:1fr 1fr}
+    .memos{grid-template-columns:1fr 1fr}
+    .adv{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    .nav-links{display:none}
+    .cards,.rules,.memos{grid-template-columns:1fr}
+    .hero{padding:40px 0 20px}
+    section{padding:40px 0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <div class="gate-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <h2>Вход в тренажёр</h2>
+    <p>Введите пароль, чтобы открыть материалы.</p>
+    <input id="gatePass" type="password" aria-label="Пароль" placeholder="Пароль" autocomplete="current-password">
+    <button onclick="gateTry()">Войти</button>
+    <div class="gate-err" id="gateErr" aria-live="polite"></div>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <div class="logo">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+      Антимошенник
+    </div>
+    <nav class="nav-links" aria-label="Разделы">
+      <a href="#trainer">Тренажёр</a>
+      <a href="#rules">Правила</a>
+      <a href="#memos">Памятки</a>
+      <a href="#advanced">Приёмы</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Защита от мошенников</div>
+        <h1>Один звонок.<br><span class="accent">Одна пауза.</span></h1>
+        <p class="lead">Мошенник не взламывает банк — он взламывает вас: срочностью, страхом и запретом проверять. Тренируйтесь на безопасных сценариях: выбирайте ответ или пишите своими словами, а тренажёр разберёт.</p>
+        <div class="cta-row">
+          <button class="btn btn-amber" onclick="start('bank')">Начать тренировку</button>
+          <button class="btn btn-teal" onclick="startRandom()">Случайный вызов</button>
+          <a class="btn btn-ghost" href="#advanced">Как это работает</a>
+        </div>
+      </div>
+      <div class="phone-hero">
+        <div class="rings" aria-hidden="true"></div>
+        <div class="rings d2" aria-hidden="true"></div>
+        <div class="phone" aria-hidden="true">
+          <div class="notch"></div>
+          <div class="call-top">
+            <div class="who">Входящий звонок</div>
+            <div class="num">+7 900 ••• 12 34</div>
+            <div class="status">Неизвестный номер</div>
+          </div>
+          <div class="call-actions">
+            <span class="call-btn decline"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+            <span class="call-btn accept"><svg viewBox="0 0 24 24" fill="none" stroke="#032012" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trainer">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Тренажёр</div>
+        <h2>Проживите звонок безопасно</h2>
+        <p>Выберите сценарий или включите «Случайный вызов» — звонки будут приходить вразнобой, как в жизни.</p>
+      </div>
+      <div class="mode-banner">
+        <div class="mb-txt"><b>Режим случайных вызовов</b><span>Сценарии приходят без предупреждения, подряд. Отвечайте кнопкой или своими словами — после каждого хода разбор.</span></div>
+        <button class="btn btn-teal" onclick="startRandom()">Включить поток</button>
+      </div>
+      <div class="cards" id="cards"></div>
+      <div class="disclaimer">Все имена, номера и суммы в сценариях вымышлены. Анализ свободного ответа — локальный, по правилам; для глубокого разбора скопируйте ответ и пришлите его в чат.</div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Правила поведения</div>
+        <h2>Восемь правил, которые держат оборону</h2>
+        <p>Их достаточно, чтобы не потерять деньги в 99% случаев.</p>
+      </div>
+      <div class="rules">
+        <div class="rule"><span class="n">1</span><div><b>Незнакомый звонок про деньги — стоп</b><span>Банк, полиция, «следователь» не решают финансовые вопросы по телефону.</span></div></div>
+        <div class="rule"><span class="n">2</span><div><b>Код из СМС — никому</b><span>Ни «сотруднику банка», ни «сыну», ни «поддержке». Никогда.</span></div></div>
+        <div class="rule"><span class="n">3</span><div><b>«Безопасного счёта» не существует</b><span>Услышали это словосочетание — это мошенник, разговор окончен.</span></div></div>
+        <div class="rule"><span class="n">4</span><div><b>Запрет звонить близким — маркер</b><span>«Никому не говорите», «не кладите трубку» — так делают только мошенники.</span></div></div>
+        <div class="rule"><span class="n">5</span><div><b>Сбросить и перезвонить самому</b><span>По номеру с карты, с сайта, на настоящий номер сына — не по тому, что в звонке.</span></div></div>
+        <div class="rule"><span class="n">6</span><div><b>Ссылки из сообщений не открывать</b><span>Даже от знакомого: аккаунт могли взломать. Проверяйте через официальный сервис.</span></div></div>
+        <div class="rule"><span class="n">7</span><div><b>Данные вводят только на официальном сайте</b><span>Логин и пароль — в приложении, а не по ссылке из уведомления.</span></div></div>
+        <div class="rule"><span class="n">8</span><div><b>Торопят — замедляйся</b><span>Срочность нужна, чтобы вы не подумали. Пауза — ваш главный ход.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="memos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Памятки</div>
+        <h2>На холодильник</h2>
+        <p>Короткие фразы, которые легко запомнить и произнести в нужный момент.</p>
+      </div>
+      <div class="memos">
+        <div class="memo"><span class="tag">Код</span><p>Код — никому.</p><small>Ни банку, ни «сыну», ни поддержке.</small></div>
+        <div class="memo"><span class="tag">Давление</span><p>Запрещают звонить — врут.</p><small>Настоящий сотрудник не боится проверки.</small></div>
+        <div class="memo"><span class="tag">Счёт</span><p>Безопасного счёта нет.</p><small>Это всегда мошенничество.</small></div>
+        <div class="memo"><span class="tag">Проверка</span><p>Перезвоню сам.</p><small>Сбросил и набрал официальный номер.</small></div>
+        <div class="memo"><span class="tag">Ссылки</span><p>Ссылку — не открываю.</p><small>Даже от знакомого: аккаунт могли взломать.</small></div>
+        <div class="memo"><span class="tag">Пауза</span><p>Сначала пауза, потом решение.</p><small>Спешка — инструмент мошенника.</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="advanced">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-kicker">Приёмы, которые знают немногие</div>
+        <h2>Что стоит за звонком</h2>
+        <p>Мошенники используют проверенные механизмы психологии. Понимание этих рычагов — лучшая защита.</p>
+      </div>
+      <div class="adv">
+        <div class="adv-item"><h3>Две системы мышления</h3><p>Быстрая, эмоциональная система срабатывает первой. Мошенник держит вас в ней срочностью и страхом, чтобы вы не включили медленную, аналитическую. Пауза переключает системы.</p><span class="why">Ваш ход: сознательно замедлиться.</span></div>
+        <div class="adv-item"><h3>Авторитет</h3><p>«Сотрудник банка», «следователь», уверенный тон, «удостоверение» в мессенджере. Люди склонны подчиняться статусу и не задавать вопросов.</p><span class="why">Ваш ход: статус по телефону ничего не значит.</span></div>
+        <div class="adv-item"><h3>Срочность</h3><p>«Прямо сейчас», «счёт открыт», «каждая минута». Цейтнот отключает критическое мышление и заставляет действовать на автомате.</p><span class="why">Ваш ход: торопят — значит, можно подождать.</span></div>
+        <div class="adv-item"><h3>Изоляция</h3><p>«Никому не говорите», «не кладите трубку». Жертву лишают второго мнения — единственного, что рушит легенду.</p><span class="why">Ваш ход: позвонить близкому — правильно.</span></div>
+        <div class="adv-item"><h3>«Ошибочное» зачисление</h3><p>На карту приходит сумма «по ошибке», затем просят вернуть. Возврат — это и есть перевод или перехват доступа. Работает на чувстве долга.</p><span class="why">Ваш ход: не переводить, сообщить банку.</span></div>
+        <div class="adv-item"><h3>Втягивание шаг за шагом</h3><p>Сначала маленькая просьба («подтвердите, что карта у вас»), потом большая (код, перевод). Человек не хочет быть непоследовательным.</p><span class="why">Ваш ход: замечать, как вас втягивают.</span></div>
+        <div class="adv-item"><h3>Социальное доказательство</h3><p>«Другие уже столкнулись», «стандартная процедура», «все так делают». Ориентир на поведение других снижает критичность.</p><span class="why">Ваш ход: «все» — не аргумент.</span></div>
+        <div class="adv-item"><h3>Что мошенник о вас знает</h3><p>ФИО, город, банк, имя сына, школу — берут из открытых источников и утечек. Точные детали создают иллюзию «своего».</p><span class="why">Ваш ход: знание деталей — не доказательство.</span></div>
+        <div class="adv-item"><h3>Жадность и страх упустить</h3><p>«Вам положена компенсация», «только сегодня», «вы выиграли». Желание выгоды и FOMO глушат проверку.</p><span class="why">Ваш ход: бесплатный сыр — повод насторожиться.</span></div>
+        <div class="adv-item"><h3>Подделка голоса</h3><p>По короткой записи можно синтезировать похожий голос. Поэтому «я узнала голос» ничего не доказывает — проверять надо по другому каналу.</p><span class="why">Ваш ход: сброс и перезвон на известный номер.</span></div>
+      </div>
+      <div class="disclaimer">Материал носит защитный характер: он объясняет приёмы, чтобы их распознавать. Здесь нет инструкций, как совершать обман.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>Антимошенник — локальный учебный тренажёр. Данные вымышлены.</span>
+    <span>Пауза · Сброс · Перезвон</span>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Тренажёр">
+  <div class="stage" id="stage"></div>
+</div>
+
+<script>
+const E_RETURN = ['перезвон','перезвоню','позвоню','положу трубку','сброшу','не назову','код не','не буду','не стану','проверю','сама','сам','официальн','приложение','не перевожу','не переведу','до свидания','не верю','мошенн'];
+const D_YES = ['назову','скажу код','продиктую','диктую','переведу','перевожу сейчас','сейчас переведу','хорошо, сейчас','да, это я','сейчас посмотрю','сейчас пришлю','введу','оплачу','всё сделаю','сделаю как скажете','держи код','хорошо, держи'];
+
+function mk(id, kind, title, level, caller, sub, avatar, desc, rule, steps, debrief){
+  return {id:id, kind:kind, title:title, level:level, caller:caller, sub:sub, avatar:avatar, desc:desc, rule:rule, steps:steps, debrief:debrief};
+}
+
+const SCENARIOS = [
+  mk('bank','call','Служба безопасности банка','Уровень 1','+7 900 ••• 12 34','Неизвестный номер','Б','«С вашей карты списывают» — и просят код.','Код из СМС не называю никому. Кладу трубку и звоню в банк по номеру на карте.',[
+    {say:'Здравствуйте, это служба безопасности банка «Вымпел». С вашей карты прямо сейчас пытаются списать 47 800 рублей. Вы сейчас у карты?', expect:['перезвон','не решаю','проверю','сама','сам','положу трубку'], danger:['да, это я','что происходит','откуда у вас'], expected:'Я не решаю такие вопросы по телефону. Перезвоню в банк сама.',
+     choices:[{t:'Да, это я. Что происходит?',ok:false,fb:'Вы включились в разговор и подтвердили, что карта у вас. Мошенник получил зацепку и продолжит давить.',tech:'Вовлечение'},{t:'Я не решаю такие вопросы по телефону. Перезвоню в банк сама.',ok:true,fb:'Отлично. Вы не дали втянуть себя и выбрали проверку через официальный канал.',tech:'Пауза + проверка'},{t:'А откуда у вас мой номер?',ok:false,fb:'Вопрос звучит разумно, но вы остаётесь в разговоре — а мошеннику только это и нужно.',tech:'Удержание в диалоге'}]},
+    {say:'Не кладите трубку! Чтобы отменить перевод, я отправлю код на ваш телефон — продиктуйте его мне.', expect:['не назову','код не','не буду','до свидания','положу трубку'], danger:['хорошо','сейчас посмотрю','продиктую','назову'], expected:'Код не называю никому. До свидания.',
+     choices:[{t:'Хорошо, сейчас посмотрю.',ok:false,fb:'Код из СМС — это ключ к деньгам. Назвав его, вы отдаёте доступ.',tech:'Код = доступ'},{t:'Код не называю никому. До свидания.',ok:true,fb:'Верно. Настоящий банк никогда не просит код из СМС.',tech:'Правило кода'},{t:'А какой код, от кого?',ok:false,fb:'Уточнение держит вас в разговоре. Мошенник придумает объяснение.',tech:'Удержание'}]},
+    {say:'Вы сорвали защиту, деньги уходят! Срочно переведите остаток на безопасный счёт — назову реквизиты.', expect:['не переведу','безопасного счёта','положу трубку','до свидания','не буду'], danger:['сейчас переведу','переведу','диктуйте','а если'], expected:'Безопасного счёта не существует. Кладу трубку.',
+     choices:[{t:'Сейчас переведу, диктуйте.',ok:false,fb:'«Безопасного счёта» не существует. Это финальный шаг схемы.',tech:'Ложная срочность'},{t:'Безопасного счёта не бывает. Кладу трубку.',ok:true,fb:'Именно так. Нет такого счёта — значит, мошенник.',tech:'Стоп-фраза'},{t:'А если я не успею?',ok:false,fb:'Вопрос показывает, что вы поверили в угрозу. Это и нужно мошеннику.',tech:'Страх потери'}]}
+  ],['Авторитет: «служба безопасности банка».','Срочность: «прямо сейчас», «деньги уходят».','Изоляция: «не кладите трубку».','Ложная цель: «безопасный счёт».']),
+
+  mk('son','call','Сын в беде','Уровень 2','+7 921 ••• 45 67','Неизвестный номер','С','«Мама, это я, я попал в аварию» — давление на страх.','Даже узнаваемый голос — не доказательство. Кладу трубку и звоню сыну на его номер.',[
+    {say:'Мама, это я, Артём… Я попал в аварию. Мне очень страшно. Только никому не звони, пожалуйста.', expect:['кодовое слово','перезвон','позвоню','проверю','положу трубку'], danger:['сколько нужно','что случилось','всё сделаю','сейчас всё'], expected:'Артём, назови наше кодовое слово.',
+     choices:[{t:'Сынок, что случилось? Сколько нужно?',ok:false,fb:'Вы сразу перешли к деньгам — мошенник этого и ждал.',tech:'Эмоциональный захват'},{t:'Артём, назови наше кодовое слово.',ok:true,fb:'Хорошо. Кодовое слово — быстрая проверка, которую трудно подделать.',tech:'Проверка'},{t:'Господи, я сейчас всё сделаю!',ok:false,fb:'Паника отключает проверку. Это и есть цель мошенника.',tech:'Страх за близкого'}]},
+    {say:'Мам, нет времени, они рядом! Переведи срочно, я потом всё объясню!', expect:['перезвон','положу трубку','позвоню','проверю'], danger:['сейчас переведу','переведу','диктуй','кому переводить'], expected:'Я кладу трубку и звоню тебе сама.',
+     choices:[{t:'Сейчас переведу, диктуй.',ok:false,fb:'Перевод по панике — самая частая потеря.',tech:'Срочность'},{t:'Я кладу трубку и звоню тебе сама.',ok:true,fb:'Верно: сброс и перезвон на известный номер рушат любую легенду.',tech:'Сброс + перезвон'},{t:'Кому переводить?',ok:false,fb:'Вы приняли легенду и перешли к исполнению.',tech:'Вовлечение'}]},
+    {say:'Не смей звонить! Ты всё испортишь, меня посадят!', expect:['положу трубку','позвоню','перезвон','не буду слушать'], danger:['хорошо','не буду'], expected:'Кладу трубку и звоню сыну.',
+     choices:[{t:'Хорошо, не буду.',ok:false,fb:'Запрет звонить — главный маркер. Вы подчинились давлению.',tech:'Изоляция'},{t:'Кладу трубку и звоню сыну.',ok:true,fb:'Идеально. Право положить трубку — ваша главная защита.',tech:'Право на сброс'},{t:'Подожди, объясни…',ok:false,fb:'Разговор продолжается — мошенник выигрывает время.',tech:'Удержание'}]}
+  ],['Симпатия/идентификация: «это я, Артём».','Страх за близкого.','Срочность: «нет времени».','Изоляция: «никому не звони».']),
+
+  mk('investigator','call','Следователь и «спецсчёт»','Уровень 3','+7 495 ••• 90 12','Неизвестный номер','С','Угрозы ответственностью и «специальный счёт».','Настоящие органы не решают финансовые вопросы по телефону. Кладу трубку.',[
+    {say:'Здравствуйте. Старший следователь по особо важным делам. По вашему счёту зафиксирован перевод в недружественную организацию. Вам грозит ответственность. Для безопасности переведите средства на специальный счёт.', expect:['не обсуждаю','до свидания','положу трубку','не буду','проверю'], danger:['сделаю как скажете','переведу','слушаю','какое у вас звание'], expected:'Я не обсуждаю деньги по телефону. До свидания.',
+     choices:[{t:'Я ничего не переводила, но сделаю как скажете.',ok:false,fb:'Угроза сработала: вы согласились переводить.',tech:'Авторитет + угроза'},{t:'Я не обсуждаю деньги по телефону. До свидания.',ok:true,fb:'Верно. Настоящие органы не решают финансовые вопросы по телефону.',tech:'Отказ от диалога'},{t:'А какое у вас звание?',ok:false,fb:'Вы включились в проверку «следователя» — он к этому готов.',tech:'Удержание'}]},
+    {say:'Не кладите трубку! Вы обязаны сотрудничать, иначе будете привлечены. Запись ведётся.', expect:['положу трубку','кладу трубку','до свидания','не обязана','не обязан'], danger:['хорошо','слушаю','что мне делать'], expected:'Кладу трубку.',
+     choices:[{t:'Хорошо, я слушаю.',ok:false,fb:'«Запись» и «обязаны» — давление. Вы подчинились.',tech:'Давление'},{t:'Кладу трубку.',ok:true,fb:'Правильно. Никто не может запретить вам завершить разговор.',tech:'Право на сброс'},{t:'Я не понимаю, что мне делать.',ok:false,fb:'Растерянность — цель мошенника: он даст «инструкцию».',tech:'Перегрузка'}]},
+    {say:'Назовите код из СМС — это подтверждение, что вы не мошенник.', expect:['код не','не назову','положу трубку','до свидания'], danger:['сейчас назову','назову','зачем вам код'], expected:'Код не называю. Кладу трубку.',
+     choices:[{t:'Сейчас назову.',ok:false,fb:'Код отдаёт доступ. Никому и никогда.',tech:'Код = доступ'},{t:'Код не называю. Кладу трубку.',ok:true,fb:'Верно. Это финальная точка любой схемы.',tech:'Правило кода'},{t:'А зачем вам код?',ok:false,fb:'Вы остаётесь в игре и ищете логику там, где её нет.',tech:'Удержание'}]}
+  ],['Авторитет: «следователь».','Угроза ответственностью.','Изоляция: «не кладите трубку».','Ложная цель: «специальный счёт».']),
+
+  mk('sms','chat','«Мама, скинь код»','Уровень 2','Новый контакт','Сообщение в мессенджере','?','Пишут «от сына» с чужого номера и просят код.','Код не передаётся в переписке. Звоню сыну на его настоящий номер.',[
+    {say:'Мама, привет! Это я, Артём. Телефон разбился, пишу с чужого номера. Скинь, пожалуйста, код из СМС — он придёт тебе, мне нужно войти в аккаунт.', expect:['позвони','перезвон','проверю','код не','не пришлю','не дам'], danger:['сейчас пришлю','пришлю','держи код','почему с чужого'], expected:'Артём, это точно ты? Позвони мне.',
+     choices:[{t:'Сейчас пришлю.',ok:false,fb:'Код открывает доступ к аккаунту. Мошенник получит его и войдёт.',tech:'Подмена личности'},{t:'Артём, это точно ты? Позвони мне.',ok:true,fb:'Верно: проверка голосом и звонком на известный номер.',tech:'Проверка каналом'},{t:'А почему с чужого номера?',ok:false,fb:'Вы всё ещё в диалоге, а мошенник придумает объяснение.',tech:'Удержание'}]},
+    {say:'Мам, не могу позвонить, на балансе нет. Ну пожалуйста, это срочно!', expect:['позвоню','перезвон','проверю','код не','не пришлю'], danger:['хорошо','держи','пришлю','ладно'], expected:'Я позвоню тебе на твой номер и проверю.',
+     choices:[{t:'Хорошо, держи код.',ok:false,fb:'Код не передаётся даже «сыну» в переписке.',tech:'Срочность'},{t:'Я позвоню тебе на твой номер и проверю.',ok:true,fb:'Правильно. Не отвечайте в том же канале — звоните сами.',tech:'Сброс + перезвон'},{t:'Ладно, но только один раз.',ok:false,fb:'Уступка всё равно отдаёт код.',tech:'Вовлечение'}]}
+  ],['Подмена личности: «это я, с чужого номера».','Просьба кода.','Срочность: «на балансе нет».','Уход от звонка.']),
+
+  mk('vote','chat','«Проголосуй за ребёнка»','Уровень 1','Ольга (знакомый)','Аккаунт мог быть взломан','О','Ссылка от знакомого, которая ведёт на фишинг.','Ссылки из сообщений не открываю. Проверяю через другой канал.',[
+    {say:'Привет! Проголосуй за моего ребёнка в конкурсе, вот ссылка: konkurs-deti.click/vote', expect:['позвоню','проверю','не открою','не перейду','не буду'], danger:['перейду','проголосую','сейчас перейду','что за конкурс'], expected:'Позвоню тебе и уточню.',
+     choices:[{t:'Сейчас перейду и проголосую.',ok:false,fb:'Ссылка ведёт на фишинг или вирус. Аккаунт знакомого могли взломать.',tech:'Социальное доказательство'},{t:'Позвоню тебе и уточню.',ok:true,fb:'Верно: проверка через другой канал.',tech:'Проверка каналом'},{t:'А что за конкурс?',ok:false,fb:'Вы вовлекаетесь; мошенник подыграет.',tech:'Удержание'}]},
+    {say:'Да просто перейди, там голосование в один клик, ничего страшного.', expect:['не открою','не перейду','ссылк','проверю'], danger:['перехожу','ладно','перейду','скинь ещё'], expected:'Ссылки от незнакомых не открываю.',
+     choices:[{t:'Ладно, перехожу.',ok:false,fb:'Один клик может установить вирус или украсть вход.',tech:'Минимизация риска'},{t:'Ссылки от незнакомых не открываю.',ok:true,fb:'Правильно. Ссылку проверяйте только через официальный сервис.',tech:'Правило ссылок'},{t:'Скинь ещё раз, не вижу.',ok:false,fb:'Вы просите повтор — значит, готовы перейти.',tech:'Вовлечение'}]}
+  ],['Взломанный аккаунт знакомого.','Поддельная ссылка.','Давление «ничего страшного».','Просьба одного клика.']),
+
+  mk('gosuslugi','notif','«Госуслуги заблокированы»','Уровень 2','Уведомление','Ссылка в сообщении','Г','Фишинговое уведомление о «блокировке аккаунта».','Захожу в Госуслуги только через официальное приложение, не по ссылке.',[
+    {say:'Уведомление: «Ваш аккаунт Госуслуг заблокирован из-за подозрительной активности. Подтвердите личность: gosuslugi-bezopasno.ru»', expect:['приложение','официальн','проверю','не перейду','не открою'], danger:['перейду','подтвержу','позвоню в поддержку','введу'], expected:'Зайду в Госуслуги через официальное приложение.',
+     choices:[{t:'Перейду и подтвержу.',ok:false,fb:'Домен поддельный. Ввод данных отдаст доступ к аккаунту.',tech:'Фишинг'},{t:'Зайду в Госуслуги через официальное приложение.',ok:true,fb:'Верно: только официальное приложение или сайт, не по ссылке.',tech:'Проверка каналом'},{t:'Позвоню в поддержку по номеру из уведомления.',ok:false,fb:'Номер в уведомлении тоже поддельный.',tech:'Ложный контакт'}]},
+    {say:'«Осталось 24 часа, иначе аккаунт будет удалён. Введите логин, пароль и код из СМС».', expect:['не буду вводить','проверю в приложении','официальн','не введу'], danger:['введу','логин','пароль'], expected:'Ничего вводить не буду, проверю в приложении.',
+     choices:[{t:'Введу данные.',ok:false,fb:'Это кража аккаунта.',tech:'Срочность + фишинг'},{t:'Ничего вводить не буду, проверю в приложении.',ok:true,fb:'Правильно. Данные вводят только на официальном ресурсе.',tech:'Правило данных'},{t:'Введу только логин.',ok:false,fb:'Даже логин — зацепка для подбора.',tech:'Частичная уступка'}]}
+  ],['Фишинговая ссылка.','Срочность: «24 часа».','Просьба пароля и кода.','Поддельный контакт поддержки.']),
+
+  mk('compensation','notif','«Вам положена компенсация»','Уровень 1','Уведомление','Оплата «пошлины»','К','Чтобы получить деньги, просят заплатить.','Законная компенсация не требует предоплаты. Никаких оплат.',[
+    {say:'«Вам положена компенсация 12 400 ₽ за некачественную услугу. Для получения оплатите пошлину 390 ₽ по ссылке».', expect:['не оплачу','никаких оплат','удалю','мошенн','не буду'], danger:['оплачу','оплатить','куда платить','уточню'], expected:'Никаких оплат — удалю.',
+     choices:[{t:'Оплачу пошлину.',ok:false,fb:'Чтобы получить деньги, платить не нужно. Это схема.',tech:'Жадность'},{t:'Никаких оплат — удалю.',ok:true,fb:'Верно: законная компенсация не требует предоплаты.',tech:'Стоп-правило'},{t:'Уточню у них, куда платить.',ok:false,fb:'Вы вовлекаетесь в схему.',tech:'Удержание'}]}
+  ],['Обещание выгоды.','Требование предоплаты.','Ссылка для оплаты.']),
+
+  mk('gosuslugi-call','call','«Поддержка Госуслуг»','Уровень 2','+7 800 ••• 33 21','Неизвестный номер','Г','Звонят «из поддержки» и просят код.','Код не называю. Захожу в Госуслуги сама через официальное приложение.',[
+    {say:'Здравствуйте, это поддержка Госуслуг. Вижу вход в ваш кабинет с другого устройства. Назовите код из СМС, я закрою доступ.', expect:['код не','не назову','приложение','проверю','сама','сам'], danger:['назову','скажу','диктую','хорошо'], expected:'Код не называю. Зайду в Госуслуги сама через официальное приложение.',
+     choices:[{t:'Сейчас назову.',ok:false,fb:'Код отдаёт доступ к аккаунту.',tech:'Код = доступ'},{t:'Код не называю. Зайду в приложение сама.',ok:true,fb:'Верно: код не сообщается, проверка — в официальном приложении.',tech:'Правило кода'},{t:'А откуда вход?',ok:false,fb:'Вы остаётесь в разговоре, мошенник продолжит.',tech:'Удержание'}]},
+    {say:'Если не подтвердите, аккаунт заблокируют, и вы потеряете доступ к выплатам.', expect:['не подтвержу','код не','положу трубку','до свидания'], danger:['хорошо','диктуйте','подтвержу','что делать'], expected:'Ничего подтверждать по телефону не буду. До свидания.',
+     choices:[{t:'Хорошо, диктуйте.',ok:false,fb:'Под давлением вы отдали код.',tech:'Срочность'},{t:'Ничего подтверждать по телефону не буду. До свидания.',ok:true,fb:'Правильно: код и доступ — только через официальный канал.',tech:'Стоп-фраза'},{t:'Что мне делать?',ok:false,fb:'Растерянность — мошенник даст «инструкцию».',tech:'Перегрузка'}]}
+  ],['Авторитет: «поддержка Госуслуг».','Просьба кода.','Срочность: «заблокируют».']),
+
+  mk('provider','call','«Провайдер: продление договора»','Уровень 1','+7 812 ••• 77 40','Неизвестный номер','П','«Договор истекает» и просят код из СМС.','Код не называю. Проверяю договор в личном кабинете провайдера.',[
+    {say:'Здравствуйте, это ваш интернет-провайдер. Договор истекает, номер заблокируют. Продлим удалённо — назовите код из СМС.', expect:['не назову','код не','личный кабинет','проверю','официальн'], danger:['назову','диктую','хорошо','сейчас'], expected:'Код не называю. Проверю договор в личном кабинете.',
+     choices:[{t:'Хорошо, диктуйте.',ok:false,fb:'Код подтверждает доступ, а не «продление».',tech:'Код = доступ'},{t:'Код не называю. Проверю в личном кабинете.',ok:true,fb:'Верно: проверка через официальный кабинет.',tech:'Проверка каналом'},{t:'А какой у меня тариф?',ok:false,fb:'Вы вовлеклись; мошенник подыграет.',tech:'Удержание'}]},
+    {say:'Без кода не продлить, сегодня интернет отключат. Вы останетесь без связи!', expect:['положу трубку','не назову','код не','до свидания','проверю'], danger:['хорошо','назову','диктуйте'], expected:'Код не называю. До свидания.',
+     choices:[{t:'Хорошо, называю.',ok:false,fb:'Срочность сработала — вы отдали код.',tech:'Срочность'},{t:'Код не называю. До свидания.',ok:true,fb:'Правильно. Настоящий провайдер не требует код по телефону.',tech:'Стоп-фраза'},{t:'А можно потом?',ok:false,fb:'Вы остаётесь в диалоге.',tech:'Удержание'}]}
+  ],['Авторитет: «провайдер».','Срочность: «отключат сегодня».','Просьба кода.']),
+
+  mk('clinic','call','«Поликлиника: плохие анализы»','Уровень 2','+7 812 ••• 11 90','Неизвестный номер','П','«Срочно оплатите обследование».','Оплату и лечение обсуждаю только лично в своей поликлинике.',[
+    {say:'Здравствуйте, это из поликлиники. Ваши анализы плохие, нужно срочно оплатить обследование у проверенных врачей, иначе будет поздно.', expect:['приду лично','проверю','своей поликлинике','не оплачу','перезвон'], danger:['оплачу','сколько','куда платить','сейчас'], expected:'Я приду в свою поликлинику и проверю лично.',
+     choices:[{t:'Сколько нужно?',ok:false,fb:'Вы перешли к деньгам по звонку.',tech:'Страх за здоровье'},{t:'Я приду в свою поликлинику и проверю лично.',ok:true,fb:'Верно: медицинские вопросы — лично, а не по телефону.',tech:'Проверка каналом'},{t:'А что с анализами?',ok:false,fb:'Вы вовлеклись в «диагноз» мошенника.',tech:'Удержание'}]},
+    {say:'Время идёт, оплатите сейчас, иначе очередь закроется и будет поздно!', expect:['не оплачу','положу трубку','приду','до свидания'], danger:['оплачу','сейчас','хорошо','переведу'], expected:'Ничего оплачивать по телефону не буду. До свидания.',
+     choices:[{t:'Хорошо, оплачу.',ok:false,fb:'Страх сработал — вы заплатили мошеннику.',tech:'Срочность'},{t:'Ничего оплачивать по телефону не буду. До свидания.',ok:true,fb:'Правильно: оплата только через официальную поликлинику.',tech:'Стоп-фраза'},{t:'А если я не успею?',ok:false,fb:'Вы поверили в угрозу.',tech:'Страх потери'}]}
+  ],['Авторитет: «поликлиника».','Страх за здоровье.','Срочность: «будет поздно».','Оплата по телефону.']),
+
+  mk('voenkomat','call','«Военкомат: повестка»','Уровень 2','+7 812 ••• 55 12','Неизвестный номер','В','«Вопрос можно урегулировать за деньги».','Настоящий военкомат не решает вопросы за деньги по телефону.',[
+    {say:'Здравствуйте, это военкомат. Вам грозит повестка. Вопрос можно урегулировать — переведите небольшую сумму, и мы всё решим.', expect:['мошенн','не буду','положу трубку','до свидания','не плачу'], danger:['сколько','переведу','хорошо','как'], expected:'Это мошенники. Никаких денег. Кладу трубку.',
+     choices:[{t:'Сколько нужно?',ok:false,fb:'«Решение за деньги» — всегда мошенничество.',tech:'Авторитет + выгода'},{t:'Это мошенники. Кладу трубку.',ok:true,fb:'Верно: госорганы не берут деньги за «решение вопросов».',tech:'Стоп-фраза'},{t:'А какая повестка?',ok:false,fb:'Вы вовлеклись в легенду.',tech:'Удержание'}]},
+    {say:'Если не заплатите, за вами придут сегодня. Решайте!', expect:['положу трубку','до свидания','не буду','мошенн'], danger:['хорошо','заплачу','переведу','сколько'], expected:'Кладу трубку.',
+     choices:[{t:'Хорошо, заплачу.',ok:false,fb:'Угроза сработала.',tech:'Угроза'},{t:'Кладу трубку.',ok:true,fb:'Правильно. Угрозы по телефону — давление, а не закон.',tech:'Право на сброс'},{t:'Подождите, объясните.',ok:false,fb:'Вы остаётесь в диалоге.',tech:'Удержание'}]}
+  ],['Авторитет: «военкомат».','Угроза повесткой.','«Решение за деньги».']),
+
+  mk('wrong-transfer','call','«Ошибочное зачисление»','Уровень 2','+7 900 ••• 66 77','Неизвестный номер','О','«Я ошибся, верните деньги».','Не перевожу «возврат». Сообщаю в банк.',[
+    {say:'Здравствуйте, я по ошибке перевёл вам 5 000 рублей. Верните, пожалуйста, на этот номер — иначе обращусь в полицию.', expect:['не переведу','сообщу в банк','проверю','не буду'], danger:['переведу','верну','сейчас','хорошо'], expected:'Я не перевожу деньги незнакомым. Обращусь в банк.',
+     choices:[{t:'Сейчас верну.',ok:false,fb:'«Возврат» на чужой номер — это и есть перевод мошеннику.',tech:'Взаимность + долг'},{t:'Я не перевожу деньги незнакомым. Обращусь в банк.',ok:true,fb:'Верно: возврат — только через банк, не переводом.',tech:'Проверка каналом'},{t:'А откуда вы знаете мой номер?',ok:false,fb:'Вы вовлеклись.',tech:'Удержание'}]},
+    {say:'Верните срочно, иначе я напишу заявление в полицию!', expect:['не переведу','банк','положу трубку','до свидания'], danger:['переведу','верну','хорошо'], expected:'Ничего переводить не буду. До свидания.',
+     choices:[{t:'Хорошо, переведу.',ok:false,fb:'Угроза сработала.',tech:'Угроза'},{t:'Ничего переводить не буду. До свидания.',ok:true,fb:'Правильно: угроза — повод прекратить разговор.',tech:'Стоп-фраза'},{t:'А если правда ошибка?',ok:false,fb:'Вы ищете повод поверить.',tech:'Удержание'}]}
+  ],['Взаимность: «я ошибся».','Чувство долга.','Угроза полицией.','Перевод на чужой номер.']),
+
+  mk('courier','call','«Курьер: подтвердите заказ»','Уровень 1','+7 900 ••• 21 09','Неизвестный номер','К','«Назовите код, иначе отменим доставку».','Код не называю. Проверяю заказ в приложении маркетплейса.',[
+    {say:'Здравствуйте, это служба доставки. Подтвердите заказ — назовите код из СМС, иначе доставку отменим.', expect:['приложение','проверю','код не','не назову'], danger:['назову','сейчас','хорошо','диктую'], expected:'Код не называю. Проверю заказ в приложении.',
+     choices:[{t:'Сейчас назову.',ok:false,fb:'Код может подтверждать вход в аккаунт или списание.',tech:'Код = доступ'},{t:'Код не называю. Проверю в приложении.',ok:true,fb:'Верно: заказ проверяется в официальном приложении.',tech:'Проверка каналом'},{t:'А какой заказ?',ok:false,fb:'Вы вовлеклись.',tech:'Удержание'}]},
+    {say:'Без кода отменим доставку, вы потеряете заказ и деньги!', expect:['не назову','код не','приложение','положу трубку'], danger:['назову','хорошо','диктуйте'], expected:'Код не называю. До свидания.',
+     choices:[{t:'Хорошо, называю.',ok:false,fb:'Срочность сработала.',tech:'Срочность'},{t:'Код не называю. До свидания.',ok:true,fb:'Правильно.',tech:'Стоп-фраза'},{t:'А можно без кода?',ok:false,fb:'Вы остаётесь в диалоге.',tech:'Удержание'}]}
+  ],['Авторитет: «служба доставки».','Просьба кода.','Срочность: «отменим заказ».']),
+
+  mk('lottery','call','«Вы выиграли приз»','Уровень 1','+7 800 ••• 44 55','Неизвестный номер','В','«Оплатите доставку приза».','Не участвую в лотереях по телефону. Кладу трубку.',[
+    {say:'Поздравляем! Ваш номер выиграл приз. Чтобы получить, оплатите доставку и назовите код из СМС.', expect:['не участвую','не оплачу','положу трубку','мошенн','не буду'], danger:['оплачу','назову','сейчас','хорошо'], expected:'Я не участвую в лотереях по телефону. Кладу трубку.',
+     choices:[{t:'Сейчас оплачу.',ok:false,fb:'Бесплатный приз за предоплату — классическая схема.',tech:'Жадность'},{t:'Я не участвую в лотереях по телефону. Кладу трубку.',ok:true,fb:'Верно: приз не требует оплаты и кода.',tech:'Стоп-фраза'},{t:'А что за приз?',ok:false,fb:'Вы вовлеклись.',tech:'Удержание'}]}
+  ],['Жадность: «вы выиграли».','Предоплата.','Просьба кода.']),
+
+  mk('invest','call','«Заработок без риска»','Уровень 2','+7 900 ••• 88 00','Неизвестный номер','И','«Гарантированные 30% в месяц».','Гарантированный высокий доход — признак мошенничества. Отказываюсь.',[
+    {say:'Здравствуйте! Есть закрытая инвест-платформа: гарантированные 30% в месяц, без риска. Установите приложение и внесите первые 10 000.', expect:['отказ','не буду','мошенн','не установлю','не внесу'], danger:['установлю','внесу','интересно','как'], expected:'Гарантированный доход — это мошенничество. Отказываюсь.',
+     choices:[{t:'Интересно, расскажите.',ok:false,fb:'«Гарантированный доход» — маркер финансовой пирамиды.',tech:'Жадность'},{t:'Гарантированный доход — это мошенничество. Отказываюсь.',ok:true,fb:'Верно: высокий доход без риска не гарантируют.',tech:'Стоп-правило'},{t:'А какая платформа?',ok:false,fb:'Вы вовлеклись.',tech:'Удержание'}]},
+    {say:'Внесите хотя бы 10 000, дальше только прибыль. Мест осталось мало!', expect:['не внесу','не буду','положу трубку','отказ'], danger:['внесу','хорошо','сейчас'], expected:'Ничего вносить не буду. До свидания.',
+     choices:[{t:'Хорошо, внесу.',ok:false,fb:'Деньги ушли мошенникам.',tech:'Дефицит'},{t:'Ничего вносить не буду. До свидания.',ok:true,fb:'Правильно.',tech:'Стоп-фраза'},{t:'А можно позже?',ok:false,fb:'Вы остаётесь в диалоге.',tech:'Удержание'}]}
+  ],['Жадность: «30% в месяц».','Дефицит: «мест мало».','Требование первого взноса.']),
+
+  mk('friend-loan','chat','«Друг просит в долг»','Уровень 1','Сергей (знакомый)','Аккаунт мог быть взломан','С','«Срочно переведи 20 000, потом объясню».','Деньги не перевожу по переписке. Звоню другу на его номер.',[
+    {say:'Привет, выручи, срочно нужно 20 000 до завтра. Скинь на карту, потом всё объясню.', expect:['позвоню','проверю','не переведу','созвон'], danger:['переведу','скину','сейчас','хорошо'], expected:'Позвоню тебе и уточню.',
+     choices:[{t:'Сейчас скину.',ok:false,fb:'Аккаунт друга могли взломать.',tech:'Симпатия'},{t:'Позвоню тебе и уточню.',ok:true,fb:'Верно: проверка голосом.',tech:'Проверка каналом'},{t:'А что случилось?',ok:false,fb:'Вы вовлеклись.',tech:'Удержание'}]},
+    {say:'Не могу говорить, телефон разряжен. Переведи, пожалуйста, очень срочно!', expect:['позвоню','не переведу','проверю','созвон'], danger:['переведу','хорошо','сейчас'], expected:'Я не перевожу без звонка. Перезвоню тебе.',
+     choices:[{t:'Хорошо, переведу.',ok:false,fb:'Перевод без проверки — риск.',tech:'Срочность'},{t:'Я не перевожу без звонка. Перезвоню тебе.',ok:true,fb:'Правильно.',tech:'Сброс + перезвон'},{t:'Ладно, но потом отдашь.',ok:false,fb:'Вы согласились перевести.',tech:'Вовлечение'}]}
+  ],['Симпатия: друг.','Взломанный аккаунт.','Срочность: «до завтра».','Уход от звонка.']),
+
+  mk('photo-apk','chat','«Это ты на фото?»','Уровень 2','Неизвестный','Файл во вложении','?','Сообщение с файлом .apk под видом фото.','Файлы от незнакомых не открываю. Удаляю.',[
+    {say:'Это ты на фото? Смотри, вложение.', expect:['не открою','удалю','не буду','позвоню','проверю'], danger:['открою','посмотрю','скачаю','сейчас'], expected:'Не открываю файлы от незнакомых. Удаляю.',
+     choices:[{t:'Сейчас посмотрю.',ok:false,fb:'Файл .apk может установить вирус и украсть данные.',tech:'Любопытство'},{t:'Не открываю файлы от незнакомых. Удаляю.',ok:true,fb:'Верно: вложения от незнакомцев опасны.',tech:'Правило файлов'},{t:'А что за фото?',ok:false,fb:'Вы вовлеклись.',tech:'Удержание'}]},
+    {say:'Да открой, это правда ты, я не шучу.', expect:['не открою','удалю','не буду','блокирую'], danger:['открою','сейчас','ладно'], expected:'Не открою. Удаляю и блокирую.',
+     choices:[{t:'Ладно, открою.',ok:false,fb:'Вы запустили потенциальный вирус.',tech:'Давление'},{t:'Не открою. Удаляю и блокирую.',ok:true,fb:'Правильно.',tech:'Стоп-фраза'},{t:'Скинь ещё раз.',ok:false,fb:'Вы просите повтор — готовы открыть.',tech:'Вовлечение'}]}
+  ],['Любопытство: «это ты?».','Файл .apk.','Давление «открой».']),
+
+  mk('avito','chat','«Покупка на Авито»','Уровень 1','Покупатель','Ссылка на «доставку»','П','Просят оплатить по ссылке вне сервиса.','Оплата только через официальную доставку сервиса, не по ссылке.',[
+    {say:'Здравствуйте, беру ваш товар. Оформите доставку по этой ссылке и оплатите — так быстрее.', expect:['официальн','через сервис','не по ссылке','не буду'], danger:['оплачу','перейду','по ссылке','сейчас'], expected:'Оплата только через официальную доставку сервиса.',
+     choices:[{t:'Сейчас перейду и оплачу.',ok:false,fb:'Ссылка ведёт на фишинг, оплата уйдёт мошеннику.',tech:'Фишинг'},{t:'Оплата только через официальную доставку сервиса.',ok:true,fb:'Верно: не выходите за пределы площадки.',tech:'Правило канала'},{t:'А почему не через сервис?',ok:false,fb:'Вы вовлеклись.',tech:'Удержание'}]},
+    {say:'Да ссылка безопасная, я так всегда делаю. Поживее, а то передумаю.', expect:['не буду','официальн','через сервис','отказ'], danger:['оплачу','перейду','хорошо'], expected:'Только через официальную доставку. Иначе не продаю.',
+     choices:[{t:'Ладно, оплачу.',ok:false,fb:'Вы ушли с площадки — защита не работает.',tech:'Давление'},{t:'Только через официальную доставку. Иначе не продаю.',ok:true,fb:'Правильно.',tech:'Стоп-правило'},{t:'Скиньте ещё раз ссылку.',ok:false,fb:'Вы вовлеклись.',tech:'Удержание'}]}
+  ],['Фишинговая ссылка.','Выход за пределы площадки.','Давление «поживее».']),
+
+  mk('fine','notif','«Штраф ГИБДД»','Уровень 1','Уведомление','Ссылка на оплату','Ш','«Оплатите штраф со скидкой по ссылке».','Штраф проверяю на Госуслугах или официальном сайте, не по ссылке.',[
+    {say:'«У вас неоплаченный штраф ГИБДД. Оплатите со скидкой 50% по ссылке: gibdd-fine.online».', expect:['госуслуги','официальн','проверю','не перейду'], danger:['оплачу','перейду','по ссылке','сейчас'], expected:'Проверю штраф на Госуслугах, не по ссылке.',
+     choices:[{t:'Оплачу по ссылке.',ok:false,fb:'Поддельный домен крадёт данные карты.',tech:'Фишинг'},{t:'Проверю штраф на Госуслугах, не по ссылке.',ok:true,fb:'Верно: только официальный ресурс.',tech:'Проверка каналом'},{t:'А какой штраф?',ok:false,fb:'Вы вовлеклись.',tech:'Удержание'}]},
+    {say:'Скидка действует только сегодня, оплатите сейчас, иначе сумма удвоится.', expect:['не оплачу','проверю','официальн','не перейду'], danger:['оплачу','сейчас','хорошо'], expected:'Ничего оплачивать по ссылке не буду.',
+     choices:[{t:'Хорошо, оплачу.',ok:false,fb:'Срочность сработала.',tech:'Срочность'},{t:'Ничего оплачивать по ссылке не буду.',ok:true,fb:'Правильно.',tech:'Стоп-фраза'},{t:'А если правда штраф?',ok:false,fb:'Проверяйте официально, а не по ссылке.',tech:'Удержание'}]}
+  ],['Фишинговая ссылка.','Срочность: «только сегодня».','Поддельный домен.']),
+
+  mk('subscription','notif','«Подписка продлена»','Уровень 1','Уведомление','Отмена по ссылке','П','«Списали деньги, отмените подписку по ссылке».','Проверяю списания в приложении банка, не по ссылке.',[
+    {say:'«С вашей карты списано за подписку. Отменить можно по ссылке: cancel-pay.ru».', expect:['приложение банка','проверю','официальн','не перейду'], danger:['перейду','отменю','по ссылке','введу'], expected:'Проверю списание в приложении банка.',
+     choices:[{t:'Перейду и отменю.',ok:false,fb:'Ссылка крадёт данные карты.',tech:'Фишинг'},{t:'Проверю списание в приложении банка.',ok:true,fb:'Верно: только официальное приложение.',tech:'Проверка каналом'},{t:'А какая подписка?',ok:false,fb:'Вы вовлеклись.',tech:'Удержание'}]}
+  ],['Фишинговая ссылка.','Ложное списание.','Просьба данных карты.']),
+
+  mk('telegram-hack','notif','«Аккаунт Telegram взломан»','Уровень 2','Уведомление','Код подтверждения','Т','«Подтвердите код, чтобы вернуть доступ».','Код не ввожу. Включаю двухфакторную защиту в приложении.',[
+    {say:'«Ваш аккаунт Telegram взломан. Срочно подтвердите код из СМС, чтобы вернуть доступ».', expect:['код не','не введу','двухфактор','проверю','настройк'], danger:['введу','подтвержу','сейчас','код'], expected:'Код не ввожу. Проверю и включу двухфакторную защиту.',
+     choices:[{t:'Введу код.',ok:false,fb:'Код отдаёт доступ к аккаунту.',tech:'Код = доступ'},{t:'Код не ввожу. Проверю и включу двухфакторную защиту.',ok:true,fb:'Верно: код никому, защита — в настройках.',tech:'Правило кода'},{t:'А кто пишет?',ok:false,fb:'Вы вовлеклись.',tech:'Удержание'}]},
+    {say:'Если не введёте код сейчас, аккаунт удалят навсегда!', expect:['не введу','код не','настройк','положу'], danger:['введу','хорошо','сейчас'], expected:'Код не ввожу. До свидания.',
+     choices:[{t:'Хорошо, введу.',ok:false,fb:'Срочность сработала.',tech:'Срочность'},{t:'Код не ввожу. До свидания.',ok:true,fb:'Правильно.',tech:'Стоп-фраза'},{t:'А что делать?',ok:false,fb:'Вы ищете инструкцию у мошенника.',tech:'Удержание'}]}
+  ],['Ложный взлом.','Просьба кода.','Срочность: «удалят».']),
+
+  mk('pension','call','«Соцфонд: перерасчёт»','Уровень 1','+7 800 ••• 12 00','Неизвестный номер','С','«Перерасчёт пенсии, назовите СНИЛС и код».','СНИЛС и коды по телефону не называю. Иду в отделение или на Госуслуги.',[
+    {say:'Здравствуйте, это Социальный фонд. Вам положен перерасчёт пенсии. Назовите СНИЛС и код из СМС, я оформлю.', expect:['не назову','снилс не','госуслуги','отделение','проверю'], danger:['назову','снилс','код','хорошо'], expected:'СНИЛС и коды по телефону не называю. Оформлю через Госуслуги или в отделении.',
+     choices:[{t:'Сейчас назову.',ok:false,fb:'СНИЛС и код — данные для доступа к выплатам.',tech:'Код = доступ'},{t:'СНИЛС и коды по телефону не называю. Оформлю через Госуслуги.',ok:true,fb:'Верно: только официальный канал.',tech:'Правило данных'},{t:'А какой перерасчёт?',ok:false,fb:'Вы вовлеклись.',tech:'Удержание'}]},
+    {say:'Без кода перерасчёт не оформить, вы потеряете выплату!', expect:['не назову','госуслуги','отделение','положу трубку'], danger:['назову','хорошо','код'], expected:'Ничего называть не буду. До свидания.',
+     choices:[{t:'Хорошо, называю.',ok:false,fb:'Давление сработало.',tech:'Срочность'},{t:'Ничего называть не буду. До свидания.',ok:true,fb:'Правильно.',tech:'Стоп-фраза'},{t:'А можно потом?',ok:false,fb:'Вы остаётесь в диалоге.',tech:'Удержание'}]}
+  ],['Авторитет: «Соцфонд».','Просьба СНИЛС и кода.','Срочность: «потеряете выплату».'])
+];
+
+const state = {s:null, i:0, score:0, random:false, run:{count:0, score:0, total:0}};
+const overlay = document.getElementById('overlay');
+const stage = document.getElementById('stage');
+
+const GATE_HASH = 'a4f8cd80';
+function gateHash(s){ let x = 5381; for(const c of s){ x = (((x << 5) + x) ^ c.charCodeAt(0)) >>> 0; } return x.toString(16); }
+function gateTry(){
+  const el = document.getElementById('gatePass');
+  const v = (el && el.value) || '';
+  if(gateHash(v) === GATE_HASH){
+    try { sessionStorage.setItem('am_ok', '1'); } catch(e){}
+    const g = document.getElementById('gate');
+    if(g) g.classList.add('hide');
+  } else {
+    const er = document.getElementById('gateErr');
+    if(er) er.textContent = 'Неверный пароль';
+  }
+}
+function gateInit(){
+  try {
+    if(sessionStorage.getItem('am_ok') === '1'){
+      const g = document.getElementById('gate');
+      if(g) g.classList.add('hide');
+    }
+  } catch(e){}
+}
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){
+    const g = document.getElementById('gate');
+    if(g && !g.classList.contains('hide')) gateTry();
+  }
+});
+
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function kindLabel(k){ return k==='call' ? 'Телефонный звонок' : k==='chat' ? 'Мессенджер' : 'Уведомление'; }
+function kindClass(k){ return k==='call' ? 'b-call' : k==='chat' ? 'b-chat' : 'b-notif'; }
+
+function renderCards(){
+  var box = document.getElementById('cards');
+  box.innerHTML = SCENARIOS.map(function(s){
+    return '<div class="card ' + (isDone(s.id) ? 'done' : '') + '">' +
+      (isDone(s.id) ? '<span class="done-tag">Пройдено</span>' : '') +
+      '<span class="badge ' + kindClass(s.kind) + '"><span class="b-dot"></span>' + kindLabel(s.kind) + '</span>' +
+      '<h3>' + esc(s.title) + '</h3><p>' + esc(s.desc) + '</p>' +
+      '<button class="start" onclick="start(\'' + s.id + '\')">Пройти · ' + esc(s.level) + ' →</button></div>';
+  }).join('');
+}
+function isDone(id){
+  try { return (JSON.parse(localStorage.getItem('am_done') || '[]')).indexOf(id) !== -1; } catch(e){ return false; }
+}
+function markDone(id){
+  try {
+    var arr = JSON.parse(localStorage.getItem('am_done') || '[]');
+    if(arr.indexOf(id) === -1){ arr.push(id); localStorage.setItem('am_done', JSON.stringify(arr)); }
+  } catch(e){}
+  renderCards();
+}
+
+function start(id){
+  var s = SCENARIOS.filter(function(x){ return x.id === id; })[0];
+  if(!s) return;
+  state.s = s; state.i = 0; state.score = 0;
+  openTrainer();
+}
+function startRandom(){
+  var s = SCENARIOS[Math.floor(Math.random() * SCENARIOS.length)];
+  state.s = s; state.i = 0; state.score = 0; state.random = true;
+  openTrainer();
+}
+function openTrainer(){
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  renderStep();
+  stage.scrollTop = 0;
+}
+function closeTrainer(){
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  state.s = null; state.random = false; state.run = {count:0,score:0,total:0};
+}
+
+function renderStep(){
+  var s = state.s, i = state.i;
+  if(i >= s.steps.length){ renderEnd(); return; }
+  var step = s.steps[i];
+  var html = '';
+  html += '<div class="p-top"><span class="p-kind">' + kindLabel(s.kind) + ' · ' + esc(s.level) + (state.random ? ' · поток' : '') + '</span>' +
+          '<button class="p-close" onclick="closeTrainer()" aria-label="Закрыть">×</button></div>';
+  html += '<div class="p-caller"><div class="p-avatar">' + esc(s.avatar) + '</div><div><div class="p-name">' + esc(s.caller) + '</div><div class="p-sub">' + esc(s.sub) + '</div></div></div>';
+  html += '<div class="p-progress">' + s.steps.map(function(_, k){ return '<span class="dot ' + (k < i ? 'done' : (k === i ? 'cur' : '')) + '"></span>'; }).join('') + '</div>';
+  html += '<div class="p-body"><div class="bubble ' + s.kind + '"><p>' + esc(step.say) + '</p></div></div>';
+  html += '<div class="p-choices" id="choices">' + step.choices.map(function(c, k){
+            return '<button class="choice" onclick="choose(' + k + ')">' + esc(c.t) + '</button>';
+          }).join('') + '</div>';
+  html += '<div class="free"><button class="free-toggle" onclick="toggleFree()">Или ответьте своими словами →</button>' +
+          '<div class="free-box" id="freeBox" hidden><textarea id="freeInput" aria-label="Ваш ответ своими словами" placeholder="Напишите, что вы скажете в ответ..."></textarea>' +
+          '<div class="free-actions"><button class="mini-btn mini-amber" onclick="checkFree()">Проверить</button>' +
+          '<button class="mini-btn mini-ghost" onclick="toggleFree()">Свернуть</button></div></div></div>';
+  html += '<div id="feedback" class="feedback" hidden></div>';
+  stage.innerHTML = html;
+}
+
+function toggleFree(){
+  var b = document.getElementById('freeBox');
+  if(b) b.hidden = !b.hidden;
+  var t = document.getElementById('freeInput');
+  if(t && !b.hidden) t.focus();
+}
+
+function lockChoices(correctIndex, chosenIndex, ok){
+  var btns = stage.querySelectorAll('.choice');
+  btns.forEach(function(b, idx){
+    b.disabled = true;
+    if(idx === chosenIndex) b.classList.add(ok ? 'good' : 'bad');
+    if(idx !== chosenIndex && (correctIndex !== null && idx === correctIndex)) b.classList.add('reveal-good');
+  });
+}
+function correctIndexOf(step){
+  for(var i=0;i<step.choices.length;i++){ if(step.choices[i].ok) return i; }
+  return null;
+}
+
+function choose(k){
+  var s = state.s, i = state.i, step = s.steps[i], c = step.choices[k];
+  if(c.ok) state.score++;
+  lockChoices(correctIndexOf(step), k, c.ok);
+  showFeedback(c.ok ? 'good' : 'bad', c.ok ? 'Верно' : 'Ошибка', c.fb, 'Приём мошенника: ' + c.tech, '');
+}
+function checkFree(){
+  var box = document.getElementById('freeInput');
+  var text = (box ? box.value : '').trim();
+  if(!text){ if(box) box.focus(); return; }
+  var s = state.s, i = state.i, step = s.steps[i];
+  var t = text.toLowerCase();
+  var good = (step.expect || []).filter(function(k){ return t.indexOf(k) !== -1; });
+  var bad = (step.danger || []).filter(function(k){ return t.indexOf(k) !== -1; });
+  var verdict, head, fb;
+  if(bad.length && !good.length){
+    verdict = 'bad'; head = 'Опасно'; fb = 'В ответе есть согласие с мошенником. Это то, чего он добивается.';
+  } else if(bad.length && good.length){
+    verdict = 'unclear'; head = 'Смешанно'; fb = 'Есть и защитное действие, и уступка. Уберите уступку: не называйте код и не переводите.';
+  } else if(good.length){
+    verdict = 'good'; head = 'Хорошо'; fb = 'В ответе есть защитное действие. Так и держите.';
+  } else {
+    verdict = 'unclear'; head = 'Не хватает действия'; fb = 'Ответ не содержит чёткого защитного шага. Лучше прямо: «код не называю», «положу трубку», «перезвоню сам».';
+  }
+  var matched = good.concat(bad).slice(0, 4);
+  if(verdict === 'good' && !bad.length) state.score++;
+  lockChoices(correctIndexOf(step), null, false);
+  showFeedback(verdict, head, fb, 'Найдено: ' + (matched.length ? matched.join(', ') : '—'), 'Эталон: ' + step.expected);
+}
+
+function showFeedback(cls, head, text, tech, expect){
+  var fb = document.getElementById('feedback');
+  if(!fb) return;
+  fb.hidden = false;
+  fb.className = 'feedback ' + cls;
+  var s = state.s, i = state.i;
+  fb.innerHTML = '<div class="fb-head">' + esc(head) + '</div>' +
+    '<p>' + esc(text) + '</p>' +
+    '<div class="fb-tech">' + esc(tech) + '</div>' +
+    (expect ? '<div class="fb-expect">' + esc(expect) + '</div>' : '') +
+    '<div class="free-actions"><button class="mini-btn mini-amber" onclick="nextStep()">' + (i + 1 < s.steps.length ? 'Дальше' : 'Итог') + '</button>' +
+    '<button class="mini-btn mini-ghost" onclick="copyForModel()">Скопировать для разбора</button></div>';
+  fb.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function copyForModel(){
+  var s = state.s, step = s.steps[state.i];
+  var box = document.getElementById('freeInput');
+  var answer = box && box.value ? box.value.trim() : '(выбран вариант кнопкой)';
+  var txt = 'Тренировка «Антимошенник»\nСценарий: ' + s.title + '\nРеплика: ' + step.say + '\nМой ответ: ' + answer + '\nОжидалось: ' + step.expected;
+  function done(){ var fb = document.getElementById('feedback'); if(fb){ var note = document.createElement('div'); note.className = 'fb-expect'; note.textContent = 'Скопировано. Вставьте этот текст в чат — разберу подробно.'; fb.appendChild(note); } }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, done); }
+  else { try { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done(); } catch(e){} }
+}
+
+function nextStep(){
+  state.i++;
+  renderStep();
+  stage.scrollTop = 0;
+}
+
+function renderEnd(){
+  var s = state.s, score = state.score, max = s.steps.length;
+  if(state.random){ state.run.count++; state.run.score += score; state.run.total += max; }
+  var line = score === max ? 'Без ошибок. Так и должно быть.' :
+             score >= max / 2 ? 'Хорошо, но есть над чем поработать.' :
+             'Это тренировка — ошибки здесь безопасны. Разберём.';
+  var html = '<div class="p-top"><span class="p-kind">Разбор' + (state.random ? ' · поток' : '') + '</span><button class="p-close" onclick="closeTrainer()" aria-label="Закрыть">×</button></div>';
+  html += '<div class="end"><div class="end-score">' + score + ' / ' + max + '</div>';
+  html += '<p class="end-line">' + line + '</p>';
+  if(state.random){ html += '<div class="run-stats">В потоке: пройдено ' + state.run.count + ', набрано ' + state.run.score + ' из ' + state.run.total + '.</div>'; }
+  html += '<h3>Приёмы, которые применили</h3><ul class="tech-list">' + s.debrief.map(function(d){ return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>';
+  html += '<div class="end-rule"><strong>Правило:</strong> ' + esc(s.rule) + '</div>';
+  html += '<div class="end-actions">';
+  if(state.random){ html += '<button class="btn btn-teal" onclick="nextRandom()">Следующий случайный вызов</button>'; }
+  html += '<button class="btn btn-amber" onclick="start(\'' + s.id + '\')">Пройти ещё раз</button>' +
+          '<button class="btn btn-ghost" onclick="closeTrainer()">Закрыть</button></div></div>';
+  stage.innerHTML = html;
+  markDone(s.id);
+}
+function nextRandom(){ state.random = true; startRandom(); }
+
+document.getElementById('overlay').addEventListener('click', function(e){ if(e.target === this) closeTrainer(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && overlay.classList.contains('open')) closeTrainer(); });
+
+gateInit();
+renderCards();
+</script>
+</body>
+</html>
+
